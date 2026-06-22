@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Virtual Lab - Advanced Version</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="glow-bg-1"></div>
+    <div class="glow-bg-2"></div>
+
+    <div class="app-container">
+        
+        <!-- ================= HALAMAN 1: MENU UTAMA ================= -->
+        <div id="halaman-menu" class="panel">
+            <div class="badge-tag">🤖 CIVIC VIRTUAL LAB v4.0</div>
+            <h1>Civic Virtual Lab</h1>
+            <h2>Simulasi Hakim Agung: Triple-Meter & Advokasi</h2>
+            <p class="sub-text">Hadapi tekanan publik, godaan integritas, dan analisis argumen hukum Jaksa vs Pengacara secara real-time!</p>
+            <div class="menu-buttons">
+                <button id="btn-materi" onclick="bukaMateri()">📖 Pelajari Materi Pokok</button>
+                <button id="btn-mulai" onclick="mulaiSimulasi()">⚖️ Masuk Ruang Sidang</button>
+            </div>
+        </div>
+
+        <!-- ================= HALAMAN 2: E-FLASHCARD MATERI ================= -->
+        <div id="halaman-materi" class="panel" style="display: none;">
+            <div class="badge-materi">📚 MODE E-LEARNING</div>
+            <div class="kotak-materi">
+                <div id="isi-materi"></div>
+            </div>
+            <div class="nav-materi">
+                <button id="btn-prev-materi" onclick="navigasiMateri(-1)">⬅️ Prev</button>
+                <button id="btn-next-materi" onclick="navigasiMateri(1)">Next ➡️</button>
+            </div>
+            <button class="btn-kembali" onclick="kembaliKeMenu()">🏠 Kembali ke Menu</button>
+        </div>
+
+        <!-- ================= HALAMAN 3: SIMULASI KASUS (ADVANCED) ================= -->
+        <div id="halaman-simulasi" class="panel" style="display: none;">
+            
+            <!-- Dashboard Info & Triple-Meter -->
+            <div class="game-dashboard">
+                <div class="dashboard-row">
+                    <span class="badge-status">📋 KASUS: <strong id="tahap-angka">1/3</strong></span>
+                    <span class="badge-timer">⏱️ SISA WAKTU: <strong id="timer-teks">20</strong>s</span>
+                </div>
+                
+                <!-- METER 1: SKOR HUKUM -->
+                <div class="meter-container">
+                    <div class="meter-label">⚖️ Skor Konstitusi: <span id="skor-hukum-teks">50</span>/100</div>
+                    <div class="progress-bar-bg">
+                        <div id="bar-hukum" class="progress-bar-fill bar-blue" style="width: 50%;"></div>
+                    </div>
+                </div>
+
+                <!-- METER 2: KEPERCAYAAN PUBLIK -->
+                <div class="meter-container">
+                    <div class="meter-label">📢 Kepercayaan Publik: <span id="skor-publik-teks">50</span>%</div>
+                    <div class="progress-bar-bg">
+                        <div id="bar-publik" class="progress-bar-fill bar-orange" style="width: 50%;"></div>
+                    </div>
+                </div>
+
+                <!-- FITUR 1: METER 3 (INTEGRITAS & MODAL) -->
+                <div class="meter-container">
+                    <div class="meter-label">🛡️ Integritas & Modal Yudisial: <span id="skor-integritas-teks">50</span>/100</div>
+                    <div class="progress-bar-bg">
+                        <div id="bar-integritas" class="progress-bar-fill bar-green" style="width: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Deskripsi Kasus -->
+            <div class="kotak-kasus">
+                <h3 id="judul-kasus">STUDI KASUS:</h3>
+                <p id="teks-kasus">Memuat teks kasus...</p>
+                
+                <div id="box-lifeline" class="hint-box" style="display: none;">
+                    <strong>🔍 Bantuan Konstitusi:</strong> <span id="teks-hint"></span>
+                </div>
+            </div>
+
+            <!-- Tombol Lifeline -->
+            <button id="btn-lifeline" class="btn-lifeline" onclick="gunakanLifeline()">🎫 Gunakan Lifeline: Intip Pasal (Sisa: <span id="sisa-lifeline">2</span>)</button>
+
+            <!-- FITUR 3: OPINI JAKSA VS PENGACARA (AMICUS CURIAE) -->
+            <div class="advokasi-container">
+                <div class="box-advokasi jpu">
+                    <h4>👨‍text Tuntutan Jaksa (JPU)</h4>
+                    <p id="teks-jaksa">Memuat argumen jaksa...</p>
+                </div>
+                <div class="box-advokasi penasihat">
+                    <h4>💼 Pembelaan Pengacara</h4>
+                    <p id="teks-pengacara">Memuat argumen pengacara...</p>
+                </div>
+            </div>
+
+            <div class="instruksi-vonis">🔨 KETUK PALU: PILIH TINGKAT VONIS ANDA</div>
+
+            <!-- FITUR 2: 3 PILIHAN VONIS KUSTOM -->
+            <div id="container-opsi" class="pilihan-container"></div>
+        </div>
+
+        <!-- ================= HALAMAN 4: HASIL AKHIR ================= -->
+        <div id="halaman-hasil" class="panel" style="display: none;">
+            <h2 id="judul-hasil">⚡ Hasil Putusan Sidang</h2>
+            <p style="color: #94a3b8; font-size: 13px;">Evaluasi akhir performa integritas dan keadilan Anda:</p>
+            
+            <div class="final-scores-wrapper">
+                <div class="score-circle-container">
+                    <div class="score-circle border-blue">
+                        <span id="akhir-hukum" class="color-blue">0</span>
+                        <div class="score-label">Hukum</div>
+                    </div>
+                </div>
+                <div class="score-circle-container">
+                    <div class="score-circle border-orange">
+                        <span id="akhir-publik" class="color-orange">0</span>
+                        <div class="score-label">Publik</div>
+                    </div>
+                </div>
+                <div class="score-circle-container">
+                    <div class="score-circle border-green">
+                        <span id="akhir-integritas" class="color-green">0</span>
+                        <div class="score-label">Integritas</div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 id="predikat">Predikat: -</h3>
+            <p id="evaluasi-teks" class="evaluasi-deskripsi">-</p>
+            <button id="btn-ulang" onclick="kembaliKeMenu()">🎮 Main Lagi</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
